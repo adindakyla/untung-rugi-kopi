@@ -10,7 +10,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create(['name' => 'Dimas', 'email' => 'dimas@kopi.test', 'password' => 'password']);
+        User::create(['name' => 'Dimas', 'email' => 'dimas@kopi.test', 'password' => '123456']);
 
         $ing = fn ($name, $unit, $processed = false) => Ingredient::create(['name' => $name, 'unit' => $unit, 'is_processed' => $processed]);
         $beans = $ing('Biji kopi', 'gram');

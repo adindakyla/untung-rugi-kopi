@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\{Ingredient, Menu, Production, Purchase, RecipeItem, Sale};
+use App\Services\CostCalculator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class SaleController extends Controller
 {

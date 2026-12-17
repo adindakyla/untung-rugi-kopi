@@ -26,7 +26,7 @@ class PurchaseController extends Controller
         $data = $r->validate([
             'form_token' => 'required|uuid',
             'date' => 'required|date_format:Y-m-d|before_or_equal:today',
-            'ingredient_id' => ['required', Rule::exists('ingredients', 'id')->where('is_processed', false)],
+            'ingredient_id' => ['required', Rule::exists('ingredients', 'id')->where('is_processed', 0)],
             'qty' => 'required|numeric|gt:0|max:9999999',
             'total_price' => 'required|integer|min:1',
         ]);
