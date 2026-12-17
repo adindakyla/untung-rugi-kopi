@@ -19,6 +19,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Support\Facades\Blade::directive('rp', fn ($e) => "<?php echo 'Rp'.number_format($e, 0, ',', '.'); ?>");
     }
 }
