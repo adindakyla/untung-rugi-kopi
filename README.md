@@ -1,59 +1,255 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Untung Rugi Kopi
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Untung Rugi Kopi** merupakan aplikasi berbasis web yang dikembangkan untuk membantu pemilik kedai kopi dalam mengelola bahan baku, mencatat pembelian, mengelola proses pengolahan bahan, serta menghitung modal produksi dan keuntungan atau kerugian setiap menu.
 
-## About Laravel
+Aplikasi ini dibuat berdasarkan studi kasus Kasus B – Untung Rugi per Gelas Kopi, dengan tujuan membantu pemilik kedai mengetahui biaya produksi sebenarnya sehingga dapat menentukan harga jual yang sesuai dan menghindari penjualan menu yang merugikan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+# 1. Cara Menjalankan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack dan Versi
 
-## Learning Laravel
+| Teknologi          | Keterangan     |
+| ------------------ | -------------- |
+| Backend Framework  | Laravel 12     |
+| Bahasa Pemrograman | PHP 8.2+       |
+| Frontend           | Blade Template |
+| Styling            | CSS            |
+| Database           | SQLite         |
+| Dependency Manager | Composer       |
+| Version Control    | Git            |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Prasyarat yang Harus Terinstall
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
 
-## Laravel Sponsors
+- PHP versi 8.2 atau lebih baru.
+- Composer.
+- Git.
+- Web Browser (Google Chrome atau browser lainnya).
+- Ekstensi PHP PDO SQLite untuk penggunaan database SQLite.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Cara Instalasi Project
 
-### Premium Partners
+Clone repository dari GitHub:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+git clone https://github.com/adindakyla/untung-rugi-kopi.git
+```
 
-## Contributing
+Masuk ke direktori project:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cd untung-rugi-kopi
+```
 
-## Code of Conduct
+Install dependency Laravel:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+```
 
-## Security Vulnerabilities
+## Cara Mengisi Konfigurasi (.env)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Salin file `.env.example` menjadi `.env`.
 
-## License
+Untuk Windows Command Prompt:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```cmd
+copy .env.example .env
+```
+
+Untuk Linux atau macOS:
+
+```bash
+cp .env.example .env
+```
+
+Generate application key:
+
+```bash
+php artisan key:generate
+```
+
+Sesuaikan konfigurasi pada file `.env`:
+
+```env
+APP_NAME="Untung Kopi"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+APP_LOCALE=id
+DB_CONNECTION=sqlite
+
+KOPI_HITUNG_DARI=1
+```
+
+### Keterangan Konfigurasi KOPI_HITUNG_DARI
+
+`KOPI_HITUNG_DARI` merupakan konfigurasi untuk menentukan jumlah pembelian terakhir yang digunakan sebagai dasar perhitungan biaya bahan baku.
+
+Pengaturan ini dibuat agar aplikasi dapat menggunakan harga pembelian terakhir maupun rata-rata dari beberapa pembelian terakhir.
+
+| Nilai | Metode Perhitungan                                             |
+| ----- | -------------------------------------------------------------- |
+| `1`   | Menggunakan satu pembelian terakhir.                           |
+| `2`   | Menggunakan rata-rata tertimbang dari dua pembelian terakhir.  |
+| `3`   | Menggunakan rata-rata tertimbang dari tiga pembelian terakhir. |
+
+Contoh:
+
+Mas Dimas melakukan tiga kali pembelian biji kopi dengan rincian:
+
+| Pembelian |     Jumlah | Total Harga |
+| --------- | ---------: | ----------: |
+| Pertama   | 1.000 gram |   Rp200.000 |
+| Kedua     | 1.000 gram |   Rp250.000 |
+| Ketiga    | 1.000 gram |   Rp300.000 |
+
+Hasil perhitungan:
+
+- `KOPI_HITUNG_DARI=1`: Rp300/gram.
+- `KOPI_HITUNG_DARI=2`: Rp275/gram.
+- `KOPI_HITUNG_DARI=3`: Rp250/gram.
+
+Perhitungan rata-rata menggunakan total harga seluruh pembelian yang dipilih dibagi total jumlah bahan dari pembelian tersebut.
+
+**Konfigurasi default yang digunakan adalah:**
+
+```env
+KOPI_HITUNG_DARI=1
+```
+
+Pengaturan tersebut mengikuti ketentuan utama studi kasus, yaitu menggunakan harga pembelian terakhir. Jika ingin menggunakan rata-rata beberapa pembelian, nilai konfigurasi dapat diubah menjadi `2` atau `3`.
+
+## Cara Menyiapkan Database
+
+Aplikasi menggunakan SQLite sebagai database.
+
+Buat file database apabila belum tersedia:
+
+```text
+database/database.sqlite
+```
+
+Jalankan migration untuk membuat seluruh tabel database sekaligus memasukkan data awal melalui seeder:
+
+```bash
+php artisan migrate --seed
+```
+
+Seeder akan membuat akun pemilik dan data contoh bahan, pembelian, bahan olahan, serta menu.
+
+## Cara Menjalankan Aplikasi
+
+Jalankan server Laravel:
+
+```bash
+php artisan serve
+```
+
+Buka browser dan akses:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Cara Menjalankan Pengujian
+
+Untuk menjalankan pengujian aplikasi, gunakan perintah:
+
+```bash
+php artisan test
+```
+
+Pengujian mencakup:
+
+- Memastikan perhitungan modal menggunakan berat hasil pengolahan bahan.
+- Memastikan pembelian baru memperbarui modal menu.
+- Memastikan transaksi yang dikirim menggunakan token yang sama tidak tersimpan dua kali.
+
+---
+
+# 2. Akun Uji Coba
+
+Aplikasi menyediakan satu akun pemilik kedai yang dapat digunakan untuk mengakses seluruh fitur.
+
+| Role    | Email                                      | Password | Yang Bisa Dilakukan                                                                                                         |
+| ------- | ------------------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Pemilik | [dimas@kopi.test](mailto\:dimas@kopi.test) | 123456   | Mengelola bahan, pembelian, bahan olahan, menu, resep, harga jual, penjualan, dan melihat laporan keuntungan atau kerugian. |
+
+**Catatan:** Akun tersebut merupakan akun demo yang dibuat melalui Database Seeder. Gunakan kredensial ini untuk mencoba aplikasi setelah proses seeding berhasil.
+
+---
+
+# 3. Keputusan dan Asumsi
+
+## Alasan Memilih Kasus
+
+Saya memilih Kasus B karena perhitungan modal dan keuntungan merupakan hal penting dalam menjalankan usaha kedai kopi.
+
+Dalam kegiatan operasional, perubahan harga bahan baku dapat memengaruhi biaya produksi setiap menu. Oleh karena itu, aplikasi ini dibuat untuk membantu pemilik kedai mengetahui modal sebenarnya per gelas, menghitung keuntungan atau kerugian, serta memantau hasil penjualan harian.
+
+## Keputusan dan Asumsi Pengembangan
+
+| Hal yang Kurang Jelas           | Keputusan Saya                                                                                       | Alasannya                                                                                     |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Satuan bahan baku               | Menggunakan gram, ml, dan pcs.                                                                       | Menyesuaikan satuan bahan yang digunakan dalam pembuatan minuman.                             |
+| Perhitungan biaya bahan         | Total harga pembelian dibagi jumlah bahan yang dibeli.                                               | Untuk mendapatkan biaya per satuan bahan.                                                     |
+| Bahan olahan                    | Biaya bahan asal dihitung berdasarkan berat hasil pengolahan.                                        | Agar biaya bubuk kopi memperhitungkan penyusutan selama proses penggilingan.                  |
+| Perubahan harga bahan           | Menggunakan harga pembelian terakhir sebagai metode default.                                         | Mengikuti ketentuan utama dalam studi kasus.                                                  |
+| Perhitungan harga rata-rata     | Menggunakan konfigurasi `KOPI_HITUNG_DARI` untuk menentukan jumlah pembelian terakhir yang dihitung. | Mendukung pengembangan lanjutan berupa rata-rata beberapa pembelian.                          |
+| Perhitungan modal menu          | Modal dihitung berdasarkan jumlah seluruh takaran bahan dikalikan biaya per satuannya.               | Agar modal produksi setiap gelas dapat diketahui secara otomatis.                             |
+| Perhitungan keuntungan          | Harga jual dikurangi modal per gelas.                                                                | Untuk mengetahui keuntungan atau kerugian setiap menu.                                        |
+| Persentase keuntungan           | Keuntungan atau kerugian dibagi harga jual kemudian dikalikan 100%.                                  | Mengikuti rumus yang ditentukan dalam studi kasus.                                            |
+| Pencegahan data duplikat        | Menggunakan UUID pada setiap formulir transaksi dan unique constraint pada database.                 | Untuk mencegah transaksi yang sama tersimpan lebih dari satu kali.                            |
+| Perubahan modal menu            | Modal menu dihitung kembali berdasarkan data bahan dan pembelian terbaru ketika halaman menu dibuka. | Agar perubahan harga bahan langsung memengaruhi perhitungan modal.                            |
+| Pencatatan penjualan            | Menyimpan harga jual dan modal per gelas ketika transaksi dicatat.                                   | Agar laba penjualan yang sudah tercatat tidak berubah ketika harga bahan mengalami perubahan. |
+| Penjualan dengan tanggal mundur | Menggunakan modal pada saat transaksi dicatat.                                                       | Untuk menjaga nilai modal transaksi yang sudah tersimpan.                                     |
+| Kesalahan input                 | Data pembelian, pengolahan, dan penjualan dapat dihapus untuk dilakukan koreksi.                     | Memudahkan pemilik memperbaiki kesalahan pencatatan.                                          |
+| Pengguna aplikasi               | Menggunakan satu akun pemilik kedai.                                                                 | Menyesuaikan batasan kasus yang diberikan.                                                    |
+| Pengelolaan stok                | Tidak mencatat sisa stok bahan baku.                                                                 | Karena pencatatan stok tidak termasuk kebutuhan utama studi kasus.                            |
+
+
+
+# 4. Yang Belum Selesai
+
+Pengembangan aplikasi difokuskan pada kebutuhan utama dalam Kasus B, serta beberapa fitur tambahan yang mendukung kegiatan operasional kedai kopi.
+
+Fitur yang menjadi fokus aplikasi:
+
+1. Pengelolaan data bahan baku.
+2. Pencatatan pembelian bahan berdasarkan tanggal, jumlah, dan total harga.
+3. Pengelolaan bahan olahan seperti biji kopi menjadi bubuk kopi.
+4. Pengelolaan menu dan resep minuman.
+5. Perhitungan modal per gelas secara otomatis.
+6. Perhitungan keuntungan atau kerugian dalam rupiah dan persentase.
+7. Pembaruan modal menu berdasarkan perubahan biaya bahan.
+8. Pencegahan transaksi ganda menggunakan token unik dan unique constraint.
+9. Saran harga jual berdasarkan target persentase keuntungan.
+10. Pencatatan penjualan harian dan laporan laba kotor.
+
+Beberapa pengembangan yang masih dapat ditambahkan pada versi berikutnya:
+
+- Pengelolaan stok bahan baku secara real-time.
+- Riwayat perubahan harga bahan berdasarkan periode.
+- Pengelolaan banyak kedai atau banyak pengguna dengan hak akses berbeda.
+- Laporan keuangan yang lebih lengkap, seperti laba bersih dan biaya operasional.
+
+---
+
+## Informasi Repository
+
+**Nama Aplikasi:** Untung Rugi Kopi
+
+**Studi Kasus:** Kasus B – Untung Rugi per Gelas Kopi
+
+**Framework:** Laravel 12
+
+**Repository GitHub:**
+
+[https://github.com/adindakyla/untung-rugi-kopi](https://github.com/adindakyla/untung-rugi-kopi)
+
+**Pengembang:** Adinda Kayla
